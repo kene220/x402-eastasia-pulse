@@ -897,9 +897,10 @@ export function buildX402DiscoveryManifest(
   const cleanBase = baseUrl.replace(/\/+$/, "");
   return {
     version: 2,
+    payTo,
     name: "EastAsia Pulse & Web Intelligence x402 API",
     description:
-      "Multi-chain USDC & Circle Gateway Gasless Nanopayments intelligence API covering China A-share/HK/ADR quotes, Chinese finance/tech/social feeds, Bilibili rankings, Steam analytics, Asia FX/crypto, and single/batch CJK webpage extraction.",
+      "Multi-chain USDC & Circle Gateway Gasless Nanopayments intelligence API covering China A-share/HK/ADR quotes, Chinese finance/tech/social feeds, TapTap China mobile game rankings, Steam analytics, Asia FX/crypto, and single/batch CJK webpage extraction.",
     docsUrl: `${cleanBase}/docs`,
     openapi: `${cleanBase}/openapi.json`,
     agentCard: `${cleanBase}/.well-known/agent-card.json`,
@@ -926,7 +927,7 @@ export function buildAgentCard(baseUrl: string, allNetworks: string[]) {
   return {
     name: "EastAsia Pulse & Web Intelligence",
     description:
-      "Real-time East Asian market, equities (SH/SZ/HK/US), Chinese tech/social news, Bilibili/Steam analytics, FX/crypto-CNY, and CJK web extraction paid per call via x402 v2 & Circle Gateway Nanopayments.",
+      "Real-time East Asian market, equities (SH/SZ/HK/US), Chinese tech/social news, TapTap China/Steam gaming analytics, FX/crypto-CNY, and CJK web extraction paid per call via x402 v2 & Circle Gateway Nanopayments.",
     url: cleanBase,
     version: "1.0.0",
     documentationUrl: `${cleanBase}/docs`,
