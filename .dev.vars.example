@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local wrangler dev (git-ignored)
+# Never put private keys or seed phrases here — ONLY your public 0x... payout address!
+PAY_TO_ADDRESS=0xYOUR_FULL_42_CHAR_BASE_ADDRESS_HERE
+X402_NETWORK=eip155:8453
+X402_FACILITATOR_URL=https://facilitator.payai.network
+SERVICE_PUBLIC_URL=http://127.0.0.1:8787

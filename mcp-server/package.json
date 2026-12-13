@@ -1,0 +1,27 @@
+{
+  "name": "eastasia-pulse-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for EastAsia Pulse & Web Intelligence x402 API — gasless Circle Gateway Nanopayments & multi-chain USDC access to China A-share/HK/ADR stocks, finance flashes, tech/social trends, TapTap/Steam gaming intel, FX, crypto-CNY, and CJK web extraction.",
+  "type": "module",
+  "bin": {
+    "eastasia-pulse-mcp": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "verify": "node verify-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "x402",
+    "circle",
+    "nanopayments",
+    "usdc",
+    "ai-agent",
+    "china-stocks",
+    "eastasia"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@circle-fin/x402-batching": "^4.0.0"
+  }
+}

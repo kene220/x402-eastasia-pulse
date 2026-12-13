@@ -1,0 +1,17 @@
+name = "x402-eastasia-pulse"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Circle Gateway Gasless Nanopayments (Arc, Polygon, Optimism, Avalanche)
+X402_GATEWAY_NETWORKS = "eip155:5042,eip155:137,eip155:10,eip155:43114"
+CIRCLE_GATEWAY_URL = "https://gateway-api.circle.com"
+
+# Standard on-chain x402 USDC (Base, Arbitrum)
+X402_ONCHAIN_NETWORKS = "eip155:8453,eip155:42161"
+X402_FACILITATOR_URL = "https://facilitator.payai.network"
+
+# Public EVM payout address across all 6 chains (NEVER put private keys here)
+PAY_TO_ADDRESS = "0xEb3fd321635A09e9e86269598edffA4e66997bEc"
+SERVICE_PUBLIC_URL = "https://x402-eastasia-pulse.xtladf8.workers.dev"
