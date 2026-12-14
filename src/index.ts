@@ -275,6 +275,10 @@ app.get("/.well-known/x402", (c) => {
   });
 });
 
+app.get("/.well-known/402index-verify.txt", (c) =>
+  c.text("367f36f49dfe3c7ec5346a3696fe973f156022a43d77973119f8106745c63220", 200, { "Content-Type": "text/plain; charset=utf-8" })
+);
+
 app.get("/.well-known/agent-card.json", (c) => {
   const baseUrl = resolveBaseUrl(c);
   const { allNetworks } = getNetworkSummary(c.env);
