@@ -6,6 +6,7 @@ import { HTTPFacilitatorClient, type FacilitatorClient } from "@x402/core/server
 import { bazaarResourceServerExtension } from "@x402/extensions/bazaar";
 import { BatchFacilitatorClient, GatewayEvmScheme } from "@circle-fin/x402-batching/server";
 import { withEdgeCache } from "./cache.ts";
+import { createMcpHandlers } from "./mcp.ts";
 import {
   PAID_ENDPOINT_CATALOG,
   buildAgentCard,
@@ -83,8 +84,8 @@ app.use(
   cors({
     origin: "*",
     allowMethods: ["GET", "POST", "OPTIONS"],
-    allowHeaders: ["Content-Type", "Authorization", "PAYMENT-SIGNATURE", "X-PAYMENT"],
-    exposeHeaders: ["PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE", "X-Cache"],
+    allowHeaders: ["Content-Type", "Authorization", "PAYMENT-SIGNATURE", "X-PAYMENT", "Mcp-Session-Id", "MCP-Protocol-Version"],
+    exposeHeaders: ["PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE", "X-Cache", "Mcp-Session-Id"],
   })
 );
 
@@ -201,6 +202,7 @@ app.get("/", (c) => {
     circleGatewayNanopaymentsNetworks: gatewayNetworks,
     docs: {
       html: `${baseUrl}/docs`,
+      mcp: `${baseUrl}/mcp`,
       openapi: `${baseUrl}/openapi.json`,
       manifest: `${baseUrl}/.well-known/x402.json`,
       agentCard: `${baseUrl}/.well-known/agent-card.json`,
@@ -284,6 +286,19 @@ app.get("/llms.txt", (c) => {
   const { allNetworks, gatewayNetworks } = getNetworkSummary(c.env);
   return c.text(buildLlmsTxt(baseUrl, allNetworks, gatewayNetworks));
 });
+
+const mcpHandlers = createMcpHandlers({
+  serverName: "eastasia-pulse-mcp",
+  serverVersion: "1.0.0",
+  serviceTitle: "EastAsia Pulse & Web Intelligence x402 API",
+  infoToolName: "eastasia_service_info",
+  catalog: PAID_ENDPOINT_CATALOG,
+  resolveBaseUrl,
+  appFetch: (req, env) => app.fetch(req, env),
+});
+
+app.get("/mcp", mcpHandlers.handleGetInfo);
+app.post("/mcp", mcpHandlers.handlePostRpc);
 
 // Secret-gated internal self-test to verify all 10 upstreams from real Cloudflare Edge IPs
 app.get("/_internal/self-test", async (c) => {
